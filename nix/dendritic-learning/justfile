@@ -6,3 +6,37 @@ diff-pkgs: git-add
   q() { nix eval --raw "$1#darwinConfigurations.hotboi.config.environment.systemPackages" \
           --apply 'ps: builtins.concatStringsSep "\n" (builtins.sort (a: b: a < b) (map (p: p.name) ps)) + "\n"'; }
   git diff --no-index <(q ../nix-darwin) <(q ./)
+
+build:
+  darwin-rebuild build --flake .#hotboi
+
+check *opts:
+  #!/bin/zsh
+  HOST=hotboi
+  ERR=$(mktemp)
+  APPLY='v: let f = x:
+           if builtins.isList x then map f x
+           else if builtins.isFunction x then "<fn>"
+           else if builtins.isAttrs x then
+             (if x ? drvPath then (x.name or "drv") else builtins.mapAttrs (_: f) x)
+           else x;
+         in f v'
+  get() {
+    local out
+    if out=$(nix eval --json "$1#darwinConfigurations.$HOST.config.$2" --apply "$APPLY" 2>$ERR); then
+      print -r -- "$out"
+    elif grep -q "does not provide attribute" $ERR; then print -r -- "<unset>"
+    else print -r -- "<error>"; fi
+  }
+  for o in {{opts}}; do
+    a=$(get ../nix-darwin "$o"); b=$(get ./ "$o")
+    if [[ "$a" == "$b" ]]; then print -r -- "  ok    $o"
+    else print -r -- "  DIFF  $o\n          main: ${a[1,100]}\n          dend: ${b[1,100]}"; fi
+  done
+  rm -f $ERR
+
+check-all:
+  just check environment.systemPackages fonts.packages homebrew.enable \
+    homebrew.brews homebrew.casks homebrew.taps homebrew.masApps \
+    nix.settings.experimental-features nixpkgs.hostPlatform \
+    system.primaryUser system.stateVersion

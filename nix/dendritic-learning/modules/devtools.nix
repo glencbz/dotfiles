@@ -11,5 +11,9 @@
       pkgs.tmux
       pkgs.vim
     ];
+
+    homebrew.brews = [
+      "tmuxp"
+    ];
   };
 }

@@ -12,5 +12,9 @@
       pkgs.fzf
       pkgs.ripgrep
     ];
+
+    homebrew.brews = [
+      "autojump"
+    ];
   };
 }

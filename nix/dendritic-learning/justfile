@@ -1,0 +1,8 @@
+@git-add:
+  git add modules/
+
+diff-pkgs: git-add
+  #!/bin/zsh
+  q() { nix eval --raw "$1#darwinConfigurations.hotboi.config.environment.systemPackages" \
+          --apply 'ps: builtins.concatStringsSep "\n" (builtins.sort (a: b: a < b) (map (p: p.name) ps)) + "\n"'; }
+  git diff --no-index <(q ../nix-darwin) <(q ./)

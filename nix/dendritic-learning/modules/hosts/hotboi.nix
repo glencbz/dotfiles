@@ -13,12 +13,10 @@
         homebrew.enable = true;
       }
       config.flake.modules.darwin.apps
-      config.flake.modules.darwin.bun
       config.flake.modules.darwin.devtools
       config.flake.modules.darwin.fonts
-      config.flake.modules.darwin.jj
+      config.flake.modules.darwin.languages
       config.flake.modules.darwin.macDesktop
-      config.flake.modules.darwin.rust
       config.flake.modules.darwin.shell
     ];
   };

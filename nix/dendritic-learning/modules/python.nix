@@ -1,9 +1,0 @@
-# Dendritic python.
-
-{ ... }: { # Claude says this outer level is the flake-parts module
-  flake.modules.darwin.jj = { pkgs, ... }: { # and this is the darwin module
-    environment.systemPackages = [
-      pkgs.uv
-    ];
-  };
-}

@@ -10,6 +10,9 @@
       pkgs.neovim
       pkgs.tmux
       pkgs.vim
+      # jj
+      pkgs.jjui
+      pkgs.jujutsu
     ];
 
     homebrew.brews = [

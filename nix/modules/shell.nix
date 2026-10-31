@@ -21,7 +21,8 @@
       };
 
       sessionVariables.EDITOR = "nvim";
-      shellAliases.nixreload = "sudo darwin-rebuild switch";
+      # TODO move out the dotfiles dir to a config
+      shellAliases.nixreload = "sudo darwin-rebuild switch --flake ~/code/dotfiles/nix";
     };
 
     # Installs and does the zsh init

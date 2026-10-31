@@ -3,18 +3,30 @@
 # Installs the goodies I want on my shell
 
 { ... }: { # Claude says this outer level is the flake-parts module
-  flake.modules.darwin.shell = { pkgs, ... }: { # and this is the darwin module
-    environment.systemPackages = [
-      # Preferred prompt
-      pkgs.starship
+  flake.modules.homeManager.shell = { pkgs, ... }: { # this is the home manager module
+    home.packages = [
       # Other shell utilities
       pkgs.fd
-      pkgs.fzf
       pkgs.ripgrep
     ];
 
-    homebrew.brews = [
-      "autojump"
-    ];
+    programs.zsh = {
+      enable = true;
+
+      oh-my-zsh = {
+        enable = true;
+        theme = "robbyrussell"; # Disabled by starship
+
+        plugins = ["jj"];
+      };
+
+      sessionVariables.EDITOR = "nvim";
+      shellAliases.nixreload = "sudo darwin-rebuild switch";
+    };
+
+    # Installs and does the zsh init
+    programs.starship.enable = true;
+    programs.fzf.enable = true;
+    programs.autojump.enable = true;
   };
 }
